@@ -12,8 +12,29 @@ An Ethereum smart contract risk detection prototype combining machine learning o
 - Feature importance analysis.
 - Ethereum transaction graph extraction using Web3.py.
 - Investor-transaction-contract visualization using NetworkX.
-- Solidity demonstration contract deployed on Ganache.
+## System Architecture
 
+```mermaid
+flowchart TD
+    A[Smart Contract Bytecode] --> B[Opcode Feature Extraction]
+    B --> C[Random Forest Model]
+    C --> D[Risk Prediction]
+
+    E[Ethereum Transactions] --> F[Web3.py Data Extraction]
+    F --> G[Transaction Graph]
+    G --> H[Graph Feature Analysis]
+
+    D --> I[PonziGuard Risk Analysis]
+    H --> I- Solidity demonstration contract deployed on Ganache.
+
+GitHub renders Mermaid diagrams directly in README files, so you don't need to generate an image.
+
+### Step 3: Push the changes
+
+```bash
+git add README.md architecture.mmd
+git commit -m "Add project architecture diagram"
+git push
 ## Architecture
 
 1. Smart contract bytecode is parsed.
@@ -22,7 +43,16 @@ An Ethereum smart contract risk detection prototype combining machine learning o
 4. Web3.py scans blockchain transactions.
 5. NetworkX constructs investor-transaction-contract graphs.
 6. Graph features and visualizations are generated.
+## Project Output
 
+### Transaction Graph
+![Transaction Graph](results/transaction_graph.png)
+
+### Model Performance
+- Cross-validation Accuracy: 98.21%
+- Ponzi Precision: 92.10%
+- Ponzi Recall: 79.01%
+- Ponzi F1-score: 84.68%
 ## Machine Learning Dataset
 
 | Description | Count |
