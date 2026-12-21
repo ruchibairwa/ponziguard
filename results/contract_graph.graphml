@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d0" for="node" attr.name="type" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="Contract">
+      <data key="d0">contract</data>
+    </node>
+    <node id="Investor_0xb7e39265f60d04e5f83c39ce687f6d0e3281322e">
+      <data key="d0">investor</data>
+    </node>
+    <node id="Transaction_1">
+      <data key="d0">transaction</data>
+    </node>
+    <node id="Investor_0xf3504e6f4f63bd71ee0bdd93c9a10a65c941df42">
+      <data key="d0">investor</data>
+    </node>
+    <node id="Transaction_2">
+      <data key="d0">transaction</data>
+    </node>
+    <node id="Investor_0x60b57bfe7f291f051e0c2bf18e2d9c13cfa0d9f7">
+      <data key="d0">investor</data>
+    </node>
+    <node id="Transaction_3">
+      <data key="d0">transaction</data>
+    </node>
+    <edge source="Investor_0xb7e39265f60d04e5f83c39ce687f6d0e3281322e" target="Transaction_1" />
+    <edge source="Transaction_1" target="Contract" />
+    <edge source="Investor_0xf3504e6f4f63bd71ee0bdd93c9a10a65c941df42" target="Transaction_2" />
+    <edge source="Transaction_2" target="Contract" />
+    <edge source="Investor_0x60b57bfe7f291f051e0c2bf18e2d9c13cfa0d9f7" target="Transaction_3" />
+    <edge source="Transaction_3" target="Contract" />
+  </graph>
+</graphml>

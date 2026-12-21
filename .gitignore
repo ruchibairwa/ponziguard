@@ -1,0 +1,19 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environment and temporary files
+.env
+requirements_temp.txt
+
+# Research source clone
+original_ponziguard/
+
+# Raw dataset (document download instructions instead)
+dataset/
+
+# Temporary files
+*.log
+.DS_Store
