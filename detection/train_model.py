@@ -1,49 +1,13 @@
 import os
-import csv
-import numpy as np
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (
     classification_report, confusion_matrix, accuracy_score
 )
 import joblib
-from bytecode_features import extract_features
+from dataset import load_dataset
 
-BASE = "dataset/original"
-
-X, y, paths = [], [], []
-errors = 0
-
-for folder, label in [("ponzi", 1), ("non_ponzi", 0)]:
-    root = os.path.join(BASE, folder)
-
-    for current, dirs, files in os.walk(root):
-        dirs[:] = [d for d in dirs if d != "__MACOSX"]
-
-        for name in files:
-            if not name.endswith(".bin"):
-                continue
-
-            path = os.path.join(current, name)
-
-            try:
-                X.append(extract_features(path))
-                y.append(label)
-                paths.append(path)
-            except Exception:
-                errors += 1
-
-X = np.array(X, dtype=float)
-y = np.array(y)
-
-print("Dataset loaded")
-print("Total contracts:", len(y))
-print("Ponzi:", int(sum(y == 1)))
-print("Non-Ponzi:", int(sum(y == 0)))
-print("Skipped files:", errors)
-
-if len(set(y)) != 2 or min(np.bincount(y)) < 2:
-    raise ValueError("Not enough samples from both classes")
+X, y = load_dataset()
 
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.25, random_state=42, stratify=y

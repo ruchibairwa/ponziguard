@@ -5,8 +5,7 @@ PONZIGUARD PROJECT SUMMARY
 3. Extracted investment transactions from blockchain blocks.
 4. Generated a directed transaction graph.
 5. Extracted graph-based features.
-6. Verified dataset containing 95 Ponzi and 1312 non-Ponzi contracts.
-7. Executed an experimental Random Forest baseline.
+6. Trained a Random Forest classifier on bytecode opcode features.
 
 Total simulated investment: 3 ETH
 Investors: 3
@@ -15,5 +14,4 @@ Graph nodes: 7
 Graph edges: 6
 
 Note: This is a local prototype inspired by the PonziGuard research paper.
-The baseline classifier is experimental and is not the original paper's
-trained detection model.
+The transaction graph is a visualisation demo and is not used by the classifier.

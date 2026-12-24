@@ -34,3 +34,7 @@ receipt = w3.eth.wait_for_transaction_receipt(tx_hash)
 print("Contract deployed!")
 print("Contract address:", receipt.contractAddress)
 print("Transaction hash:", tx_hash.hex())
+
+# Save the address so the other scripts can use it
+with open("build/deployed_address.txt", "w") as f:
+    f.write(receipt.contractAddress)

@@ -10,7 +10,8 @@ if not w3.is_connected():
 
 # Contract address
 contract_address = Web3.to_checksum_address(
-    "0x4757B08ca10AA163698070773e41A5F8588465a2")
+    open("build/deployed_address.txt").read().strip()
+)
 
 # Load ABI
 with open("build/InvestmentContract.abi") as f:

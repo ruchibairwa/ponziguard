@@ -12,7 +12,8 @@ if not w3.is_connected():
 
 # Contract address
 contract_address = Web3.to_checksum_address(
-    "0x37B2199c3b6A75505A5fb36D0584b4386fBcf00e")
+    open("build/deployed_address.txt").read().strip()
+)
 
 # Load ABI
 with open("build/InvestmentContract.abi") as f:
@@ -92,7 +93,7 @@ for investor in investors:
     )
 
 # Print graph information
-print("\n===== DYNAMIC CRBG ANALYSIS =====")
+print("\n===== TRANSACTION GRAPH ANALYSIS =====")
 print("Transactions detected:", transaction_count)
 print("Total ETH invested:", total_eth)
 print("Graph nodes:", G.number_of_nodes())
@@ -135,11 +136,11 @@ nx.draw_networkx_edge_labels(
     font_size=7
 )
 
-plt.title("PonziGuard - Dynamic CRBG")
+plt.title("PonziGuard - Transaction Graph")
 plt.axis("off")
 plt.tight_layout()
 
-plt.savefig("crbg_dynamic.png", dpi=300)
-print("Dynamic CRBG generated: crbg_dynamic.png")
+plt.savefig("results/live_graph.png", dpi=300)
+print("Graph saved: results/live_graph.png")
 
 plt.show()

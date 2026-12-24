@@ -17,3 +17,6 @@ dataset/
 # Temporary files
 *.log
 .DS_Store
+
+# Local deployment
+build/deployed_address.txt

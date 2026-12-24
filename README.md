@@ -24,35 +24,18 @@ flowchart TD
     F --> G[Transaction Graph]
     G --> H[Graph Feature Analysis]
 
-    D --> I[PonziGuard Risk Analysis]
-    H --> I- Solidity demonstration contract deployed on Ganache.
+```
 
-GitHub renders Mermaid diagrams directly in README files, so you don't need to generate an image.
+The two pipelines are separate. The risk prediction uses bytecode only; the transaction graph is a visualisation demo on a local Ganache chain.
 
-### Step 3: Push the changes
-
-```bash
-git add README.md architecture.mmd
-git commit -m "Add project architecture diagram"
-git push
 ## Architecture
 
 1. Smart contract bytecode is parsed.
-2. 267 opcode-based features are extracted.
+2. 268 features are extracted (256 opcode frequencies and 12 counts).
 3. A Random Forest classifier predicts potential Ponzi risk.
-4. Web3.py scans blockchain transactions.
-5. NetworkX constructs investor-transaction-contract graphs.
-6. Graph features and visualizations are generated.
-## Project Output
+4. Separately, Web3.py scans local blockchain transactions.
+5. NetworkX builds an investor-transaction-contract graph.
 
-### Transaction Graph
-![Transaction Graph](results/transaction_graph.png)
-
-### Model Performance
-- Cross-validation Accuracy: 98.21%
-- Ponzi Precision: 92.10%
-- Ponzi Recall: 79.01%
-- Ponzi F1-score: 84.68%
 ## Machine Learning Dataset
 
 | Description | Count |
@@ -66,16 +49,43 @@ git push
 
 ## Model Evaluation
 
-Stratified 5-fold cross-validation on 1,396 deduplicated contracts:
+Stratified 5-fold cross-validation was performed on 1,396 unique contracts (91 Ponzi and 1,305 Non-Ponzi).
 
-| Metric | Score |
-|---|---:|
-| Accuracy | 98.21% |
-| Ponzi Precision | 92.10% |
-| Ponzi Recall | 79.01% |
-| Ponzi F1-score | 84.68% |
+### Model Comparison
 
-The dataset is imbalanced and the limited number of Ponzi samples affects recall stability. These results are exploratory and should not be interpreted as proof of real-world detection performance.
+| Model (5-fold CV) | Accuracy | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|
+| Always Non-Ponzi | 93.48% | 0.00% | 0.00% | 0.00% |
+| Logistic Regression | 96.35% | 67.73% | 85.73% | 75.54% |
+| Random Forest | **98.14%** | **90.00%** | 80.06% | **84.57%** |
+
+### Random Forest Confusion Matrix
+
+| | Predicted Non-Ponzi | Predicted Ponzi |
+|---|---:|---:|
+| Actual Non-Ponzi | 1297 | 8 |
+| Actual Ponzi | 18 | 73 |
+
+Random Forest achieves the best overall accuracy, precision and F1-score among the evaluated models. Logistic Regression achieves higher Ponzi recall, identifying more Ponzi contracts but producing more false positives.
+
+### Feature Importance
+
+The Random Forest model uses 268 extracted features (256 opcode frequencies and 12 additional features). The most influential features include `opcode_54`, `opcode_55`, `opcode_fd`, `opcode_88` and `CALLVALUE`.
+
+Feature importance scores indicate how much features contribute to model predictions; they do not establish causation.
+
+### Sample Prediction
+
+A test prediction on `TheGame.bin` from the Ponzi dataset produced:
+
+- Prediction: PONZI
+- Ponzi probability: 100.00%
+- Risk status: HIGH
+
+This is an illustrative sample, not an independent test of generalization.
+
+The dataset is imbalanced, with only 91 Ponzi contracts. Results are exploratory and should not be interpreted as proof of real-world fraud detection performance.
+
 
 ## Transaction Graph
 
@@ -102,6 +112,7 @@ Python, Solidity, Ethereum, Ganache, Web3.py, NumPy, Scikit-learn, NetworkX, Mat
 - `interact.py` – Contract interaction.
 - `multi_invest.py` – Multiple investor simulation.
 - `runtime_data.py` – Blockchain runtime data.
+- `live_graph.py` – Transaction graph built directly from the chain.
 - `visualize_graph.py` – Graph visualization.
 
 ## Installation

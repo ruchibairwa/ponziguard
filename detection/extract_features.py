@@ -9,7 +9,7 @@ import os
 RPC_URL = "http://127.0.0.1:8545"
 
 CONTRACT_ADDRESS = Web3.to_checksum_address(
-    "0x4757B08ca10AA163698070773e41A5F8588465a2"
+    open("build/deployed_address.txt").read().strip()
 )
 
 w3 = Web3(Web3.HTTPProvider(RPC_URL))

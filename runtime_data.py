@@ -13,7 +13,7 @@ account = w3.eth.accounts[0]
 
 # Latest deployed contract address
 contract_address = Web3.to_checksum_address(
-    "0x37B2199c3b6A75505A5fb36D0584b4386fBcf00e"
+    open("build/deployed_address.txt").read().strip()
 )
 
 # Load ABI

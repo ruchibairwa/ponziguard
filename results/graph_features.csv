@@ -1,2 +1,2 @@
 contract_address,investor_count,transaction_count,node_count,edge_count,total_eth,average_eth,maximum_eth,minimum_eth,average_degree,maximum_degree,graph_density
-0x4757B08ca10AA163698070773e41A5F8588465a2,3,3,7,6,3.0,1.0,1.5,0.5,1.7142857142857142,3,0.14285714285714285
+0xe6706688C684491272285c426934a91aBDB43141,3,3,7,6,3.0,1.0,1.5,0.5,1.7142857142857142,3,0.14285714285714285
