@@ -166,7 +166,10 @@ For blockchain analysis, start Ganache in a separate terminal, deploy the contra
     python3 multi_invest.py
     python3 detection/extract_features.py
     python3 visualize_graph.py
+## Tests
 
+    pip install pytest
+    pytest test_features.py
 ## Limitations
 
 - The dataset is relatively small and imbalanced.
